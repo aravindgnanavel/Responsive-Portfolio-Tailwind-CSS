@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aravind G | Full Stack Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white relative overflow-x-hidden"
+  >
+    <!-- Ambient Background Glow -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-indigo-600/15 blur-3xl"
+      ></div>
+      <div
+        class="absolute top-1/3 -right-40 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-purple-600/10 blur-3xl"
+      ></div>
+    </div>
+
+    <!-- 1. Responsive Navbar -->
+    <header
+      class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-lg border-b border-slate-800/80"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <a
+          href="#"
+          class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white"
+        >
+          <span
+            class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-sm font-extrabold text-white shadow-md shadow-indigo-500/30"
+          >
+            A
+          </span>
+          <span>Aravind<span class="text-indigo-400">.dev</span></span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul
+          class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300"
+        >
+          <li>
+            <a href="#about" class="hover:text-indigo-400 transition">About</a>
+          </li>
+          <li>
+            <a href="#skills" class="hover:text-indigo-400 transition"
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a href="#projects" class="hover:text-indigo-400 transition"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="hover:text-indigo-400 transition"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <!-- Navbar GitHub Button with SVG Icon -->
+        <div class="hidden md:flex items-center gap-3">
+          <a
+            href="https://github.com/aravindgnanavel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/90 hover:border-indigo-500/50 transition"
+          >
+            <svg
+              class="w-4 h-4 text-slate-300"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+            <span>GitHub</span>
+            <svg
+              class="w-3.5 h-3.5 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 17L17 7M17 7H8M17 7v9"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="menu-btn"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 pt-2 pb-4 space-y-2"
+      >
+        <a
+          href="#about"
+          class="block py-2 text-sm text-slate-300 hover:text-indigo-400"
+          >About</a
+        >
+        <a
+          href="#skills"
+          class="block py-2 text-sm text-slate-300 hover:text-indigo-400"
+          >Skills</a
+        >
+        <a
+          href="#projects"
+          class="block py-2 text-sm text-slate-300 hover:text-indigo-400"
+          >Projects</a
+        >
+        <a
+          href="#contact"
+          class="block py-2 text-sm text-slate-300 hover:text-indigo-400"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+        <div class="max-w-3xl">
+          <span
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 mb-6"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            Available for Full Stack & Frontend Roles
+          </span>
+
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight"
+          >
+            Hi, I'm
+            <span
+              class="bg-gradient-to-r from-indigo-400 via-sky-400 to-cyan-300 bg-clip-text text-transparent"
+              >Aravind G</span
+            >
+          </h1>
+
+          <p class="mt-4 text-xl sm:text-2xl font-semibold text-slate-200">
+            Aspiring Full Stack Web Developer
+          </p>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-400 leading-relaxed">
+            I build responsive, clean, and user-focused web applications using
+            HTML5, Tailwind CSS, JavaScript, and React. Combining analytical
+            thinking from Mathematics with modern frontend engineering.
+          </p>
+
+          <!-- CTA Buttons (All with proper boxes & SVG icons) -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold text-sm transition shadow-lg shadow-indigo-600/25"
+            >
+              <span>Explore My Projects</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 hover:border-slate-600 transition"
+            >
+              <span>Contact Me</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/aravindgnanavel"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-sky-950/50 text-sky-300 hover:text-sky-200 font-semibold text-sm border border-sky-500/30 hover:border-sky-400/60 transition"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                />
+              </svg>
+              <span>LinkedIn</span>
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 17L17 7M17 7H8M17 7v9"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Quick Highlights Bar -->
+          <div
+            class="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg"
+          >
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-white">4+</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Web Projects</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-white">100%</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Responsive UI
+              </p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-indigo-400">2026</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                B.Sc. Maths Grad
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Professional About Me Section -->
+      <section
+        id="about"
+        class="bg-slate-900/50 border-y border-slate-800/80 py-20"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-widest text-indigo-400"
+            >
+              Who I Am
+            </p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">
+              About Me
+            </h2>
+          </div>
+
+          <div
+            class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+          >
+            <!-- Left: Narrative & Core Strengths -->
+            <div
+              class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6"
+            >
+              <div
+                class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base"
+              >
+                <p>
+                  I am an
+                  <strong class="text-white"
+                    >aspiring Full Stack Web Developer</strong
+                  >
+                  with a
+                  <strong class="text-indigo-300"
+                    >B.Sc. in Mathematics (2026)</strong
+                  >
+                  from Government Arts College, Chidambaram, currently
+                  completing intensive hands-on full-stack training in Chennai.
+                </p>
+                <p>
+                  My mathematical background strengthens how I approach software
+                  engineering—breaking complex UI and logic problems into
+                  structured, reusable components. I focus on writing clean code
+                  from scratch, debugging systematically, and shipping
+                  mobile-first web experiences.
+                </p>
+              </div>
+
+              <!-- 3 Mini Value Pillars -->
+              <div
+                class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800"
+              >
+                <div
+                  class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90"
+                >
+                  <p class="text-xs font-semibold text-indigo-400">
+                    Analytical Mindset
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Structured problem solving & clean logic flow.
+                  </p>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90"
+                >
+                  <p class="text-xs font-semibold text-cyan-400">
+                    Mobile-First UI
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Pixel-clean layouts across all screen sizes.
+                  </p>
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90"
+                >
+                  <p class="text-xs font-semibold text-emerald-400">
+                    Hands-On Builder
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Learning by shipping real deployed apps.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Structured Profile Card -->
+            <div
+              class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="flex items-center gap-4 pb-6 border-b border-slate-800"
+                >
+                  <div
+                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-xl font-extrabold text-white shadow-lg shadow-indigo-500/20"
+                  >
+                    AG
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-white">Aravind G</h3>
+                    <p class="text-xs font-medium text-indigo-400">
+                      Full Stack Web Developer Trainee
+                    </p>
+                  </div>
+                </div>
+
+                <dl class="mt-6 space-y-4 text-sm">
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-400">Base Location</dt>
+                    <dd class="font-medium text-slate-200">
+                      Chennai, Tamil Nadu
+                    </dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-400">Qualification</dt>
+                    <dd class="font-medium text-slate-200">
+                      B.Sc. Mathematics (2026)
+                    </dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-400">Current Focus</dt>
+                    <dd class="font-medium text-indigo-300">
+                      React & Tailwind CSS
+                    </dd>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <dt class="text-slate-400">Languages</dt>
+                    <dd class="font-medium text-slate-200">English, Tamil</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-800">
+                <a
+                  href="mailto:aravindgnanavel55@gmail.com"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+                >
+                  <svg
+                    class="w-4 h-4 text-indigo-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <span>aravindgnanavel55@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Skills / Technologies Section (Upgraded Interactive Skill Cards) -->
+      <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div>
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-indigo-400"
+          >
+            Capabilities
+          </p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">
+            Skills & Technologies
+          </h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Category 1: Frontend -->
+          <div
+            class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 hover:border-indigo-500/40 transition"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Frontend Stack</h3>
+              </div>
+              <span class="text-xs font-medium text-slate-500">01</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-indigo-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">HTML5</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Semantic Markup</p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-indigo-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">CSS3</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Flexbox & Grid</p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-indigo-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-indigo-300">
+                  Tailwind CSS
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Utility & Responsive
+                </p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-indigo-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-amber-300">JavaScript</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">ES6+ & DOM</p>
+              </div>
+              <div
+                class="col-span-2 p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-cyan-500/40 transition flex items-center justify-between"
+              >
+                <div>
+                  <p class="text-xs font-semibold text-cyan-300">React.js</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">
+                    Component Architecture & Hooks
+                  </p>
+                </div>
+                <span
+                  class="px-2 py-0.5 text-[10px] font-semibold rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"
+                  >Active</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Engineering & Logic -->
+          <div
+            class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 hover:border-emerald-500/40 transition"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Core Concepts</h3>
+              </div>
+              <span class="text-xs font-medium text-slate-500">02</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-emerald-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-emerald-300">
+                  Responsive Web Design
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Mobile, Tablet & Desktop Breakpoints
+                </p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-emerald-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">
+                  UI Component Design
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Reusable Cards, Modals, Navbars & Forms
+                </p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-emerald-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">
+                  Logic & Problem Solving
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Algorithmic Thinking & Data Structures
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Tools & Deployment -->
+          <div
+            class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/40 transition"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-base font-bold text-white">Tools & Workflow</h3>
+              </div>
+              <span class="text-xs font-medium text-slate-500">03</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-amber-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">Git</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Version Control</p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-amber-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">GitHub</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Repos & Pages</p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-amber-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">VS Code</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Dev Environment</p>
+              </div>
+              <div
+                class="p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-amber-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-white">DevTools</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Responsive Audit
+                </p>
+              </div>
+              <div
+                class="col-span-2 p-3 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-amber-500/40 transition"
+              >
+                <p class="text-xs font-semibold text-amber-300">
+                  CI/CD & Static Hosting
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Automated GitHub Pages & Vercel Deployments
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Unique Project Cards Section -->
+      <section
+        id="projects"
+        class="bg-slate-900/50 border-y border-slate-800/80 py-20"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+          >
+            <div>
+              <p
+                class="text-xs font-semibold uppercase tracking-widest text-indigo-400"
+              >
+                Selected Work
+              </p>
+              <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">
+                Featured Projects
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Live deployments & source repositories
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Project 1: The Daily Brief -->
+            <article
+              class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 hover:border-indigo-500/60 transition duration-300 shadow-xl shadow-black/30"
+            >
+              <div>
+                <!-- Mock Browser Preview Header -->
+                <div
+                  class="bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950 border-b border-slate-800 p-5"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-rose-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"
+                      ></span>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                      ></span>
+                      Live Deployed
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300"
+                      >
+                        <svg
+                          class="w-6 h-6"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <span
+                          class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300"
+                          >Editorial Platform</span
+                        >
+                        <h3
+                          class="text-xl font-bold text-white group-hover:text-indigo-300 transition"
+                        >
+                          The Daily Brief
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      class="text-2xl font-extrabold text-slate-800 group-hover:text-indigo-500/30 transition"
+                      >01</span
+                    >
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    A clean editorial news and daily digest web layout built
+                    with structured typography, category badges, and responsive
+                    multi-column article grids.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-indigo-300 border border-slate-800"
+                      >HTML5</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-sky-300 border border-slate-800"
+                      >CSS Grid</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-amber-300 border border-slate-800"
+                      >JavaScript</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="px-6 py-4 bg-slate-950/70 border-t border-slate-800 flex items-center gap-3"
+              >
+                <a
+                  href="https://aravindgnanavel.github.io/The-Daily-Brief/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md shadow-indigo-600/20"
+                >
+                  <span>Live Demo</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M7 17L17 7M17 7H8M17 7v9"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/aravindgnanavel/The-Daily-Brief"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  <span>GitHub Code</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 2: ADK AI Verse 26 -->
+            <article
+              class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 hover:border-purple-500/60 transition duration-300 shadow-xl shadow-black/30"
+            >
+              <div>
+                <div
+                  class="bg-gradient-to-br from-purple-950 via-slate-900 to-indigo-950 border-b border-slate-800 p-5"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-rose-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"
+                      ></span>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                      ></span>
+                      Live Deployed
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300"
+                      >
+                        <svg
+                          class="w-6 h-6"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <span
+                          class="text-[11px] font-semibold uppercase tracking-wider text-purple-300"
+                          >AI Event Showcase</span
+                        >
+                        <h3
+                          class="text-xl font-bold text-white group-hover:text-purple-300 transition"
+                        >
+                          ADK AI Verse 26
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      class="text-2xl font-extrabold text-slate-800 group-hover:text-purple-500/30 transition"
+                      >02</span
+                    >
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    A modern AI showcase and event landing experience featuring
+                    responsive grid layouts, interactive feature cards, and
+                    smooth mobile-first navigation.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-purple-300 border border-slate-800"
+                      >HTML5</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-indigo-300 border border-slate-800"
+                      >Tailwind CSS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-cyan-300 border border-slate-800"
+                      >Responsive UI</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="px-6 py-4 bg-slate-950/70 border-t border-slate-800 flex items-center gap-3"
+              >
+                <a
+                  href="https://aravindgnanavel.github.io/ADK-AI-Verse-26/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md shadow-indigo-600/20"
+                >
+                  <span>Live Demo</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M7 17L17 7M17 7H8M17 7v9"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/aravindgnanavel/ADK-AI-Verse-26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  <span>GitHub Code</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 3: Responsive Admin Dashboard -->
+            <article
+              class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 hover:border-cyan-500/60 transition duration-300 shadow-xl shadow-black/30"
+            >
+              <div>
+                <div
+                  class="bg-gradient-to-br from-cyan-950 via-slate-900 to-emerald-950 border-b border-slate-800 p-5"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-rose-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"
+                      ></span>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                      ></span>
+                      Live Deployed
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300"
+                      >
+                        <svg
+                          class="w-6 h-6"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <span
+                          class="text-[11px] font-semibold uppercase tracking-wider text-cyan-300"
+                          >Analytics Interface</span
+                        >
+                        <h3
+                          class="text-xl font-bold text-white group-hover:text-cyan-300 transition"
+                        >
+                          Responsive Admin Dashboard
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      class="text-2xl font-extrabold text-slate-800 group-hover:text-cyan-500/30 transition"
+                      >03</span
+                    >
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    A clean, multi-device admin dashboard interface featuring
+                    collapsible sidebar navigation, analytics metric cards, and
+                    structured data views.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-cyan-300 border border-slate-800"
+                      >HTML5</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-emerald-300 border border-slate-800"
+                      >CSS3</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-indigo-300 border border-slate-800"
+                      >Flexbox & Grid</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="px-6 py-4 bg-slate-950/70 border-t border-slate-800 flex items-center gap-3"
+              >
+                <a
+                  href="https://aravindgnanavel.github.io/responsive-admin-dashboard/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md shadow-indigo-600/20"
+                >
+                  <span>Live Demo</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M7 17L17 7M17 7H8M17 7v9"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/aravindgnanavel/responsive-admin-dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  <span>GitHub Code</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 4: Namma TNPSC -->
+            <article
+              class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 hover:border-amber-500/50 transition duration-300 shadow-xl shadow-black/30"
+            >
+              <div>
+                <div
+                  class="bg-gradient-to-br from-amber-950/80 via-slate-900 to-orange-950/60 border-b border-slate-800 p-5"
+                >
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-rose-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-500/80"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"
+                      ></span>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/25"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"
+                      ></span>
+                      In Progress
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300"
+                      >
+                        <svg
+                          class="w-6 h-6"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <span
+                          class="text-[11px] font-semibold uppercase tracking-wider text-amber-300"
+                          >EdTech Web App</span
+                        >
+                        <h3
+                          class="text-xl font-bold text-white group-hover:text-amber-300 transition"
+                        >
+                          Namma TNPSC
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      class="text-2xl font-extrabold text-slate-800 group-hover:text-amber-500/30 transition"
+                      >04</span
+                    >
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    An exam preparation web platform designed for TNPSC
+                    aspirants with structured study modules, practice workflows,
+                    and role-based admin controls.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-amber-300 border border-slate-800"
+                      >HTML5</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-indigo-300 border border-slate-800"
+                      >Tailwind CSS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-950 text-emerald-300 border border-slate-800"
+                      >JavaScript</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="px-6 py-4 bg-slate-950/70 border-t border-slate-800 flex items-center justify-between gap-3"
+              >
+                <a
+                  href="https://github.com/aravindgnanavel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+                >
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    />
+                  </svg>
+                  <span>GitHub Profile</span>
+                </a>
+                <span
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-900/50 border border-slate-800 text-xs text-slate-400"
+                >
+                  Deploying Soon
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Contact Section -->
+      <section
+        id="contact"
+        class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
+      >
+        <div class="text-center">
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-indigo-400"
+          >
+            Let's Connect
+          </p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">
+            Contact Me
+          </h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Have a project idea, collaboration, or job opportunity? Send a quick
+            message below.
+          </p>
+        </div>
+
+        <form
+          id="contact-form"
+          class="mt-10 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/20"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label
+                for="name"
+                class="block text-sm font-medium text-slate-300 mb-1.5"
+                >Your Name</label
+              >
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="Enter your name"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-medium text-slate-300 mb-1.5"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="you@example.com"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-medium text-slate-300 mb-1.5"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Write your message here..."
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+            ></textarea>
+          </div>
+
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold text-sm transition shadow-lg shadow-indigo-600/25"
+            >
+              <span>Send Message</span>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </button>
+            <p
+              id="form-status"
+              class="hidden text-sm text-emerald-400 font-medium"
+            >
+              Thanks! Your message has been received.
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- 7. Footer with Social / Profile Links -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <p class="text-sm text-slate-400">
+          © 2026 <span class="text-slate-200 font-medium">Aravind G</span>.
+          Built with HTML & Tailwind CSS.
+        </p>
+
+        <div
+          class="flex items-center gap-4 text-xs font-semibold text-slate-300"
+        >
+          <a
+            href="https://www.linkedin.com/in/aravindgnanavel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-sky-500/40 transition"
+          >
+            <span>LinkedIn</span>
+            <svg
+              class="w-3.5 h-3.5 text-sky-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 17L17 7M17 7H8M17 7v9"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/aravindgnanavel"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/40 transition"
+          >
+            <span>GitHub</span>
+            <svg
+              class="w-3.5 h-3.5 text-indigo-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 17L17 7M17 7H8M17 7v9"
+              />
+            </svg>
+          </a>
+          <a
+            href="mailto:aravindgnanavel55@gmail.com"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 transition"
+          >
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formStatus.classList.remove("hidden");
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>
